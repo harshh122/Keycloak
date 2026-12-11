@@ -18,6 +18,7 @@ services:
       KC_HTTP_ENABLED: "true"
       KC_PROXY_HEADERS: xforwarded
       KC_HEALTH_ENABLED: "true"
+      KC_SPI_USER_STORAGE_PROVIDER_TIMEOUT: "15000"
     volumes:
       - ./providers:/opt/keycloak/providers
       - ./themes:/opt/keycloak/themes
