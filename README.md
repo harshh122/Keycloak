@@ -1,4 +1,4 @@
-cat <<'EOF' > README.md
+
 # Keycloak 26.8.2 — Deployment & CI/CD Pipeline Guide
 
 This repository contains the containerized **Keycloak 26.8.2** setup for `app-realm`, including the custom Liferay User Storage SPI, custom login theme, realm configuration, and production `Dockerfile`.
