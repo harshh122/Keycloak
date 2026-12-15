@@ -35,7 +35,7 @@
   "verifyEmail": false,
   "loginWithEmailAllowed": true,
   "duplicateEmailsAllowed": false,
-  "resetPasswordAllowed": false,
+  "resetPasswordAllowed": true,
   "editUsernameAllowed": false,
   "bruteForceProtected": false,
   "permanentLockout": false,
@@ -361,6 +361,7 @@
       "security-admin-console": [],
       "admin-cli": [],
       "account-console": [],
+      "liferay-portal-client": [],
       "react-app-1": [],
       "broker": [
         {
@@ -518,6 +519,24 @@
   "webAuthnPolicyPasswordlessAvoidSameAuthenticatorRegister": false,
   "webAuthnPolicyPasswordlessAcceptableAaguids": [],
   "webAuthnPolicyPasswordlessExtraOrigins": [],
+  "users": [
+    {
+      "id": "bab43f65-00af-472f-a08c-915caaad52ce",
+      "username": "service-account-liferay-portal-client",
+      "emailVerified": false,
+      "enabled": true,
+      "createdTimestamp": 1796974824864,
+      "totp": false,
+      "serviceAccountClientId": "liferay-portal-client",
+      "disableableCredentialTypes": [],
+      "requiredActions": [],
+      "realmRoles": [
+        "default-roles-app-realm"
+      ],
+      "notBefore": 0,
+      "groups": []
+    }
+  ],
   "scopeMappings": [
     {
       "clientScope": "offline_access",
@@ -730,6 +749,73 @@
       ]
     },
     {
+      "id": "ec00796f-a642-40e8-aad0-a4a5e7234730",
+      "clientId": "liferay-portal-client",
+      "name": "Liferay Portal",
+      "description": "",
+      "rootUrl": "http://192.168.1.10:8080",
+      "adminUrl": "http://192.168.1.10:8080",
+      "baseUrl": "",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "**********",
+      "redirectUris": [
+        "https://liferay.react.local.com/c/portal/login/openidconnect",
+        "http://192.168.1.10:8080/c/portal/login/openidconnect"
+      ],
+      "webOrigins": [
+        "http://192.168.1.10:8080",
+        "https://liferay.react.local.com"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "publicClient": false,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "logout.confirmation.enabled": "false",
+        "client.secret.creation.time": "1796974824",
+        "standard.token.exchange.enabled": "false",
+        "oauth2.jwt.authorization.grant.enabled": "false",
+        "frontchannel.logout.session.required": "true",
+        "post.logout.redirect.uris": "http://192.168.1.10:8080/*##https://liferay.react.local.com/",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "use.jwks.url": "false",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "realm_client": "false",
+        "oidc.ciba.grant.enabled": "false",
+        "backchannel.logout.session.required": "true",
+        "display.on.consent.screen": "false",
+        "dpop.bound.access.tokens": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": false,
+      "nodeReRegistrationTimeout": -1,
+      "defaultClientScopes": [
+        "service_account",
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "basic",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "organization",
+        "offline_access",
+        "microprofile-jwt"
+      ]
+    },
+    {
       "id": "b7adf985-dafa-4737-bfad-905ffb6466e2",
       "clientId": "react-app-1",
       "name": "React App 1",
@@ -785,7 +871,7 @@
         "dpop.bound.access.tokens": "false"
       },
       "authenticationFlowBindingOverrides": {},
-      "fullScopeAllowed": true,
+      "fullScopeAllowed": false,
       "nodeReRegistrationTimeout": -1,
       "protocolMappers": [
         {
@@ -1713,7 +1799,7 @@
     "strictTransportSecurity": "max-age=31536000; includeSubDomains"
   },
   "smtpServer": {},
-  "loginTheme": "keycloak.v2",
+  "loginTheme": "govcon360-login-theme",
   "accountTheme": "",
   "adminTheme": "",
   "emailTheme": "",
@@ -1854,6 +1940,49 @@
             "saml-user-property-mapper",
             "saml-role-list-mapper",
             "oidc-full-name-mapper"
+          ]
+        }
+      }
+    ],
+    "org.keycloak.userprofile.UserProfileProvider": [
+      {
+        "id": "3b1d905a-9f35-4524-a1be-bdbc7d4312b1",
+        "providerId": "declarative-user-profile",
+        "subComponents": {},
+        "config": {
+          "kc.user.profile.config": [
+            "{\"attributes\":[{\"name\":\"username\",\"displayName\":\"${username}\",\"validations\":{\"length\":{\"min\":3,\"max\":255},\"username-prohibited-characters\":{},\"up-username-not-idn-homograph\":{}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"email\",\"displayName\":\"${email}\",\"validations\":{\"email\":{},\"length\":{\"max\":255}},\"annotations\":{},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"firstName\",\"displayName\":\"${firstName}\",\"validations\":{\"length\":{\"max\":255},\"person-name-prohibited-characters\":{}},\"annotations\":{},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"lastName\",\"displayName\":\"${lastName}\",\"validations\":{\"length\":{\"max\":255},\"person-name-prohibited-characters\":{}},\"annotations\":{},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false}],\"groups\":[{\"name\":\"user-metadata\",\"displayHeader\":\"User metadata\",\"displayDescription\":\"Attributes, which refer to user metadata\"}]}"
+          ]
+        }
+      }
+    ],
+    "org.keycloak.storage.UserStorageProvider": [
+      {
+        "id": "0b1a928a-0af2-473c-8082-35a7667b8ec7",
+        "name": "Liferay User Storage",
+        "providerId": "liferay-user-storage",
+        "subComponents": {},
+        "config": {
+          "liferayClientId": [
+            "id-9860e8d6-9fae-de88-8b85-ce5b2349c2cb"
+          ],
+          "liferayTokenUrl": [
+            "http://192.168.1.10:8080/o/oauth2/token"
+          ],
+          "liferayUserUrl": [
+            "http://192.168.1.10:8080/o/auth-bridge/v1.0/users  "
+          ],
+          "liferayClientSecret": [
+            "secret-88ca2c33-cd4e-34fc-87e7-9b3e3d2cef7"
+          ],
+          "cachePolicy": [
+            "NO_CACHE"
+          ],
+          "liferayAuthenticateUrl": [
+            "http://192.168.1.10:8080/o/auth-bridge/v1.0/authenticate"
+          ],
+          "enabled": [
+            "true"
           ]
         }
       }
@@ -2611,7 +2740,7 @@
       "alias": "VERIFY_PROFILE",
       "name": "Verify Profile",
       "providerId": "VERIFY_PROFILE",
-      "enabled": true,
+      "enabled": false,
       "defaultAction": false,
       "priority": 90,
       "config": {}
@@ -2668,7 +2797,8 @@
     "clientSessionMaxLifespan": "0",
     "frontendUrl": "",
     "scimApiEnabled": "false",
-    "acr.loa.map": "{}"
+    "acr.loa.map": "{}",
+    "darkMode": "true"
   },
   "keycloakVersion": "26.8.2",
   "userManagedAccessAllowed": false,
